@@ -1,0 +1,42 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "description": "Twiggy Commerce API, Remote MCP Server (Streamable HTTP), and Genie Web Agent",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && npm --prefix web run build",
+    "build:server": "tsc",
+    "build:web": "npm --prefix web run build",
+    "build:worker": "tsc -p tsconfig.worker.json && npm --prefix web run build",
+    "start": "node --no-warnings dist/server.js",
+    "dev": "tsx --no-warnings watch src/server.ts",
+    "seed": "tsx --no-warnings src/db/seed.ts",
+    "cf:seed:gen": "node scripts/generate-d1-seed.mjs",
+    "cf:db:local": "wrangler d1 execute twiggy-genie-db --local --file=worker/schema.sql && wrangler d1 execute twiggy-genie-db --local --file=worker/seed.sql",
+    "cf:db:remote": "wrangler d1 execute twiggy-genie-db --remote --file=worker/schema.sql && wrangler d1 execute twiggy-genie-db --remote --file=worker/seed.sql",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "npm run build:web && wrangler deploy",
+    "test": "tsx --no-warnings --test tests/guardrails.test.ts tests/api-mcp.test.ts",
+    "eval": "tsx --no-warnings src/eval/run-eval.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "hono": "^5.0.5",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
